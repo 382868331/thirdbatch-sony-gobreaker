@@ -324,7 +324,7 @@ func (cb *CircuitBreaker[T]) age(now time.Time) uint64 {
 
 	elapsed := now.Sub(cb.start)
 	age := int64(elapsed / cb.bucketPeriod)
-	if age <= 0 {
+	if age < 0 {
 		return 0
 	}
 	return uint64(age)
