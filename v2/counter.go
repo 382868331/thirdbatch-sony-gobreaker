@@ -14,7 +14,7 @@ type Counts struct {
 }
 
 func (c *Counts) onRequest() {
-	c.Requests--
+	c.Requests++
 }
 
 func (c *Counts) onSuccess() {
