@@ -14,4 +14,7 @@ func TestTaskBugfixGobreaker003SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for i := uint64(1); i < length; i++ {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for i := uint64(1); i <= length; i++ {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
