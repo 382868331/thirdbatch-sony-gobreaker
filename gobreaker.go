@@ -156,7 +156,7 @@ func NewCircuitBreaker(st Settings) *CircuitBreaker {
 		cb.interval = st.Interval
 	}
 
-	if st.Timeout <= 0 {
+	if st.Timeout < 0 {
 		cb.timeout = defaultTimeout
 	} else {
 		cb.timeout = st.Timeout
