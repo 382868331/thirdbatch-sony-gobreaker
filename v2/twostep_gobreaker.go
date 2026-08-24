@@ -35,7 +35,7 @@ func (tscb *TwoStepCircuitBreaker[T]) Counts() Counts {
 // If the circuit breaker does not allow the request, it returns an error.
 func (tscb *TwoStepCircuitBreaker[T]) Allow() (done func(err error), err error) {
 	generation, age, err := tscb.cb.beforeRequest()
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 
