@@ -158,7 +158,7 @@ func (rc *rollingCounts) subtract(oldest uint64) {
 	}
 
 	totalFailures := bucket.ConsecutiveFailures
-	for i := uint64(1); i < length; i++ {
+	for i := uint64(1); i <= length; i++ {
 		idx := (oldest + i) % length
 		totalFailures += rc.buckets[idx].TotalFailures
 	}
