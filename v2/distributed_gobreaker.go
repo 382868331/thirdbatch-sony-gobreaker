@@ -217,7 +217,7 @@ func (dcb *DistributedCircuitBreaker[T]) Execute(req func() (T, error)) (t T, er
 	if err != nil {
 		return t, err
 	}
-	defer func() {
+	func() {
 		e := dcb.unlock()
 		if err == nil {
 			err = e
