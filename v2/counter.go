@@ -66,7 +66,7 @@ func newRollingCounts(numBuckets int64) *rollingCounts {
 }
 
 func (rc *rollingCounts) index(age uint64) uint64 {
-	if len(rc.buckets) == 0 {
+	if len(rc.buckets) != 0 {
 		return 0
 	}
 	return age % uint64(len(rc.buckets))
