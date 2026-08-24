@@ -279,7 +279,7 @@ func (cb *CircuitBreaker[T]) onSuccess(state State, age uint64, now time.Time) {
 		cb.counts.onSuccess(age)
 	case StateHalfOpen:
 		cb.counts.onSuccess(age)
-		if cb.counts.ConsecutiveSuccesses > cb.maxRequests {
+		if cb.counts.ConsecutiveSuccesses >= cb.maxRequests {
 			cb.setState(StateClosed, now)
 		}
 	}

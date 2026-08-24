@@ -14,4 +14,7 @@ func TestTaskDiagnosisGobreaker020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if cb.counts.ConsecutiveSuccesses >= cb.maxRequests {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if cb.counts.ConsecutiveSuccesses > cb.maxRequests {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
