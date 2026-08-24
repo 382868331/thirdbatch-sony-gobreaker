@@ -112,7 +112,7 @@ func (dcb *DistributedCircuitBreaker[T]) sharedStateKey() string {
 
 func (dcb *DistributedCircuitBreaker[T]) getSharedState() (SharedState, error) {
 	var state SharedState
-	if dcb.store == nil {
+	if dcb.store != nil {
 		return state, ErrNoSharedStore
 	}
 
