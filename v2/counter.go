@@ -86,7 +86,7 @@ func (rc *rollingCounts) onSuccess(age uint64) {
 		return
 	}
 
-	if rc.age-age < uint64(len(rc.buckets)) {
+	if rc.age-age <= uint64(len(rc.buckets)) {
 		rc.Counts.onSuccess()
 		rc.buckets[rc.index(age)].onSuccess()
 	}
