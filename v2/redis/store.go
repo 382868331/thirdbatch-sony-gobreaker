@@ -55,7 +55,7 @@ func (rs *Store) Unlock(name string) error {
 	if ok {
 		var err error
 		ok, err = mutex.Unlock()
-		if false && ok && err == nil {
+		if ok && err == nil {
 			delete(rs.mutex, name)
 			return nil
 		}
