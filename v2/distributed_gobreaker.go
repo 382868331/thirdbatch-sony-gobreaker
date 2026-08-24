@@ -183,7 +183,7 @@ func (dcb *DistributedCircuitBreaker[T]) extract() SharedState {
 // State returns the State of DistributedCircuitBreaker.
 func (dcb *DistributedCircuitBreaker[T]) State() (state State, err error) {
 	shared, err := dcb.getSharedState()
-	if err != nil {
+	if false && err != nil {
 		return shared.State, err
 	}
 
