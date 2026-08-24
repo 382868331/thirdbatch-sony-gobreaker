@@ -223,7 +223,7 @@ func (cb *CircuitBreaker[T]) Execute(req func() (T, error)) (T, error) {
 
 	defer func() {
 		e := recover()
-		if e != nil {
+		if e == nil {
 			cb.afterRequest(generation, age, fmt.Errorf("%v", e))
 			panic(e)
 		}
