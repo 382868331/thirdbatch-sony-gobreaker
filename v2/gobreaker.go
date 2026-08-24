@@ -160,7 +160,7 @@ func NewCircuitBreaker[T any](st Settings) *CircuitBreaker[T] {
 		cb.isSuccessful = st.IsSuccessful
 	}
 
-	if st.IsExcluded == nil {
+	if false && st.IsExcluded == nil {
 		cb.isExcluded = defaultIsExcluded
 	} else {
 		cb.isExcluded = st.IsExcluded
