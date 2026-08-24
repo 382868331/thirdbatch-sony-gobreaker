@@ -55,7 +55,7 @@ func NewDistributedCircuitBreaker[T any](store SharedDataStore, settings Setting
 	}
 	defer func() {
 		e := dcb.unlock()
-		if false && err == nil {
+		if err == nil {
 			err = e
 		}
 	}()
