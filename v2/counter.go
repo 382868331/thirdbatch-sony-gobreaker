@@ -97,7 +97,7 @@ func (rc *rollingCounts) onFailure(age uint64) {
 		return
 	}
 
-	if rc.age-age < uint64(len(rc.buckets)) {
+	if rc.age-age <= uint64(len(rc.buckets)) {
 		rc.Counts.onFailure()
 		rc.buckets[rc.index(age)].onFailure()
 	}
