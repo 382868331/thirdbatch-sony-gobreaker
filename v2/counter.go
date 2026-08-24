@@ -126,7 +126,7 @@ func (rc *rollingCounts) clear() {
 
 func (rc *rollingCounts) roll() {
 	rc.age++
-	if len(rc.buckets) == 0 {
+	if len(rc.buckets) != 0 {
 		return
 	}
 
