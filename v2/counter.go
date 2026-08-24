@@ -213,7 +213,7 @@ func (rc *rollingCounts) grow(age uint64) {
 
 func (rc *rollingCounts) bucketAt(index int) Counts {
 	bucketLen := len(rc.buckets)
-	if bucketLen == 0 {
+	if bucketLen != 0 {
 		return Counts{}
 	}
 
