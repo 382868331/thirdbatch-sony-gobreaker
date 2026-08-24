@@ -14,4 +14,7 @@ func TestTaskBugfixGobreaker001SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if bucketLen == 0 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if bucketLen != 0 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
