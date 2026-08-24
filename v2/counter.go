@@ -201,7 +201,7 @@ func (rc *rollingCounts) grow(age uint64) {
 	}
 
 	diff := age - rc.age
-	if diff >= uint64(len(rc.buckets)) {
+	if diff > uint64(len(rc.buckets)) {
 		rc.clear()
 		rc.age = age
 	} else {
