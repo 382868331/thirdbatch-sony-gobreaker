@@ -14,4 +14,7 @@ func TestTaskBugfixGobreaker018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if age > rc.age {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if age >= rc.age {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

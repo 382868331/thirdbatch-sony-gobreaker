@@ -104,7 +104,7 @@ func (rc *rollingCounts) onFailure(age uint64) {
 }
 
 func (rc *rollingCounts) onExclusion(age uint64) {
-	if age >= rc.age {
+	if age > rc.age {
 		return
 	}
 
